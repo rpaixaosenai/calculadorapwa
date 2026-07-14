@@ -122,6 +122,39 @@ body {
   padding: 14px 18px 4px;
 }
 
+.history-panel.is-hidden {
+  display: none;
+}
+
+.history-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 0 0;
+}
+
+.history-control-btn {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 16px;
+  min-height: 52px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: transform 110ms ease, background-color 110ms ease;
+}
+
+.history-control-btn:active {
+  transform: scale(0.98);
+}
+
+.history-control-btn--danger {
+  color: #9a3f08;
+}
+
 .history-panel__header {
   display: flex;
   align-items: baseline;
@@ -245,6 +278,10 @@ body {
 }
 
 @media (max-width: 430px) {
+  .history-controls {
+    gap: 8px;
+  }
+
   .history-panel {
     padding-inline: 14px;
   }

@@ -29,14 +29,6 @@
           <output id="display" class="display" aria-live="polite">0</output>
         </div>
 
-        <section class="history-panel" aria-label="Histórico offline">
-          <div class="history-panel__header">
-            <h2>Histórico offline</h2>
-            <span class="history-panel__hint">DEL zera tudo</span>
-          </div>
-          <ul id="history-list" class="history-list" aria-live="polite"></ul>
-        </section>
-
         <div class="keys" role="group" aria-label="Teclado da calculadora">
           <button data-action="clear" class="key key-fn">C</button>
           <button data-action="sign" class="key key-fn">+/-</button>
@@ -63,6 +55,23 @@
           <button data-action="decimal" class="key">,</button>
           <button data-action="equals" class="key key-eq">=</button>
         </div>
+      </section>
+
+      <section class="history-controls" aria-label="Controles do histórico">
+        <button id="toggle-history-btn" class="history-control-btn" type="button" aria-expanded="false">
+          Mostrar histórico
+        </button>
+        <button id="clear-history-btn" class="history-control-btn history-control-btn--danger" type="button">
+          Zerar histórico
+        </button>
+      </section>
+
+      <section id="history-panel" class="history-panel is-hidden" aria-label="Histórico offline">
+        <div class="history-panel__header">
+          <h2>Histórico offline</h2>
+          <span class="history-panel__hint">Guardado no aparelho</span>
+        </div>
+        <ul id="history-list" class="history-list" aria-live="polite"></ul>
       </section>
     </main>
 

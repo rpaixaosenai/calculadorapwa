@@ -1,6 +1,9 @@
 const displayEl = document.getElementById("display");
 const historyEl = document.getElementById("history");
 const historyListEl = document.getElementById("history-list");
+const historyPanelEl = document.getElementById("history-panel");
+const toggleHistoryBtn = document.getElementById("toggle-history-btn");
+const clearHistoryBtn = document.getElementById("clear-history-btn");
 const keysEl = document.querySelector(".keys");
 const installBtn = document.getElementById("install-btn");
 const installHintEl = document.getElementById("install-hint");
@@ -21,6 +24,7 @@ const state = {
   operator: null,
   overwrite: false,
   history: loadHistory(),
+  historyVisible: false,
 };
 
 function loadHistory() {
@@ -76,6 +80,16 @@ function renderHistory() {
     item.append(expression, result);
     historyListEl.appendChild(item);
   });
+}
+
+function renderHistoryVisibility() {
+  if (!historyPanelEl || !toggleHistoryBtn) {
+    return;
+  }
+
+  historyPanelEl.classList.toggle("is-hidden", !state.historyVisible);
+  toggleHistoryBtn.textContent = state.historyVisible ? "Ocultar histórico" : "Mostrar histórico";
+  toggleHistoryBtn.setAttribute("aria-expanded", String(state.historyVisible));
 }
 
 function addHistoryEntry(expression, result) {
@@ -287,11 +301,20 @@ keysEl.addEventListener("click", (event) => {
       toPercent();
       break;
     case "delete":
-      clearHistory();
+      clearAll();
       break;
     default:
       break;
   }
+});
+
+toggleHistoryBtn.addEventListener("click", () => {
+  state.historyVisible = !state.historyVisible;
+  renderHistoryVisibility();
+});
+
+clearHistoryBtn.addEventListener("click", () => {
+  clearHistory();
 });
 
 document.addEventListener("keydown", (event) => {
@@ -324,7 +347,7 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (key === "Delete") {
-    clearHistory();
+    clearAll();
     return;
   }
 
@@ -403,4 +426,5 @@ if ("serviceWorker" in navigator) {
 
 updateScreen();
 renderHistory();
+renderHistoryVisibility();
 evaluateInstallAvailability();
