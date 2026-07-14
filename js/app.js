@@ -1,15 +1,101 @@
 const displayEl = document.getElementById("display");
 const historyEl = document.getElementById("history");
+const historyListEl = document.getElementById("history-list");
 const keysEl = document.querySelector(".keys");
 const installBtn = document.getElementById("install-btn");
 const installHintEl = document.getElementById("install-hint");
+
+const HISTORY_STORAGE_KEY = "calculadora-pwa-history";
+const MAX_HISTORY_ITEMS = 20;
+
+const operatorLabels = {
+  "+": "+",
+  "-": "-",
+  "*": "x",
+  "/": "÷",
+};
 
 const state = {
   current: "0",
   previous: null,
   operator: null,
   overwrite: false,
+  history: loadHistory(),
 };
+
+function loadHistory() {
+  try {
+    const savedHistory = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+    if (!savedHistory) {
+      return [];
+    }
+
+    const parsedHistory = JSON.parse(savedHistory);
+    return Array.isArray(parsedHistory) ? parsedHistory : [];
+  } catch (error) {
+    console.warn("Não foi possível carregar o histórico", error);
+    return [];
+  }
+}
+
+function saveHistory() {
+  try {
+    window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(state.history));
+  } catch (error) {
+    console.warn("Não foi possível salvar o histórico", error);
+  }
+}
+
+function renderHistory() {
+  if (!historyListEl) {
+    return;
+  }
+
+  historyListEl.innerHTML = "";
+
+  if (state.history.length === 0) {
+    const emptyItem = document.createElement("li");
+    emptyItem.className = "history-empty";
+    emptyItem.textContent = "Nenhuma conta guardada ainda.";
+    historyListEl.appendChild(emptyItem);
+    return;
+  }
+
+  state.history.forEach((entry) => {
+    const item = document.createElement("li");
+    item.className = "history-item";
+
+    const expression = document.createElement("span");
+    expression.className = "history-expression";
+    expression.textContent = entry.expression;
+
+    const result = document.createElement("strong");
+    result.className = "history-result";
+    result.textContent = `= ${entry.result}`;
+
+    item.append(expression, result);
+    historyListEl.appendChild(item);
+  });
+}
+
+function addHistoryEntry(expression, result) {
+  state.history = [
+    {
+      expression,
+      result,
+    },
+    ...state.history,
+  ].slice(0, MAX_HISTORY_ITEMS);
+
+  saveHistory();
+  renderHistory();
+}
+
+function clearHistory() {
+  state.history = [];
+  saveHistory();
+  renderHistory();
+}
 
 const formatNumber = (value) => {
   const number = Number(value);
@@ -110,6 +196,14 @@ const compute = () => {
   }
 
   state.current = Number.isFinite(result) ? String(result) : "Erro";
+
+  if (Number.isFinite(result)) {
+    addHistoryEntry(
+      `${formatNumber(a)} ${operatorLabels[state.operator]} ${formatNumber(b)}`,
+      formatNumber(result),
+    );
+  }
+
   state.previous = null;
   state.operator = null;
   state.overwrite = true;
@@ -193,7 +287,7 @@ keysEl.addEventListener("click", (event) => {
       toPercent();
       break;
     case "delete":
-      backspace();
+      clearHistory();
       break;
     default:
       break;
@@ -226,6 +320,11 @@ document.addEventListener("keydown", (event) => {
 
   if (key === "Backspace") {
     backspace();
+    return;
+  }
+
+  if (key === "Delete") {
+    clearHistory();
     return;
   }
 
@@ -303,4 +402,5 @@ if ("serviceWorker" in navigator) {
 }
 
 updateScreen();
+renderHistory();
 evaluateInstallAvailability();
