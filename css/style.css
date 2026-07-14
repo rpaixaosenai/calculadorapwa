@@ -1,0 +1,188 @@
+:root {
+  --bg-0: #f4f8ff;
+  --bg-1: #e2ecff;
+  --panel: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(32, 68, 135, 0.24);
+  --text: #10203e;
+  --muted: #5b6a87;
+  --key: #f9fbff;
+  --key-press: #e7efff;
+  --operator: #1f6feb;
+  --operator-press: #1859ba;
+  --equal: #f2994a;
+  --equal-press: #da7f2f;
+  --shadow: 0 16px 45px rgba(17, 34, 68, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(242, 153, 74, 0.25), transparent 35%),
+    radial-gradient(circle at 80% 10%, rgba(31, 111, 235, 0.3), transparent 40%),
+    linear-gradient(160deg, var(--bg-0), var(--bg-1));
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app-shell {
+  width: min(100%, 430px);
+  animation: fade-up 420ms ease;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.install-btn {
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: transform 140ms ease, background-color 140ms ease;
+  display: none;
+}
+
+.install-btn:hover {
+  transform: translateY(-1px);
+}
+
+.install-hint {
+  min-height: 1.2em;
+  margin: 0 4px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.install-hint.is-warning {
+  color: #a24806;
+}
+
+.calc-card {
+  border: 1px solid var(--stroke);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.display-wrap {
+  padding: 20px;
+  min-height: 126px;
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45));
+}
+
+.history {
+  min-height: 1.1em;
+  margin: 0;
+  color: var(--muted);
+  text-align: right;
+}
+
+.display {
+  width: 100%;
+  display: block;
+  font-size: clamp(2rem, 7vw, 2.85rem);
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px;
+}
+
+.key {
+  border: none;
+  border-radius: 16px;
+  min-height: 62px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: var(--key);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 110ms ease;
+}
+
+.key:active {
+  transform: scale(0.97);
+  background: var(--key-press);
+}
+
+.key-fn {
+  color: #1b4f9c;
+}
+
+.key-op {
+  background: var(--operator);
+  color: #ffffff;
+}
+
+.key-op:active {
+  background: var(--operator-press);
+}
+
+.key-eq {
+  background: var(--equal);
+  color: #ffffff;
+}
+
+.key-eq:active {
+  background: var(--equal-press);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 430px) {
+  .key {
+    min-height: 56px;
+    border-radius: 14px;
+  }
+
+  .keys {
+    gap: 8px;
+    padding: 14px;
+  }
+}

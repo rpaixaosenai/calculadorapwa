@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f6feb" />
+    <meta name="description" content="Calculadora PWA feita com HTML, CSS e JavaScript nativos." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Calculadora PWA</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>Calculadora</h1>
+        <button id="install-btn" class="install-btn" type="button" aria-label="Instalar aplicativo">
+          Instalar app
+        </button>
+      </header>
+      <p id="install-hint" class="install-hint" aria-live="polite"></p>
+
+      <section class="calc-card" aria-label="Calculadora">
+        <div class="display-wrap">
+          <p id="history" class="history" aria-live="polite"></p>
+          <output id="display" class="display" aria-live="polite">0</output>
+        </div>
+
+        <div class="keys" role="group" aria-label="Teclado da calculadora">
+          <button data-action="clear" class="key key-fn">C</button>
+          <button data-action="sign" class="key key-fn">+/-</button>
+          <button data-action="percent" class="key key-fn">%</button>
+          <button data-action="operator" data-value="/" class="key key-op">÷</button>
+
+          <button data-action="number" data-value="7" class="key">7</button>
+          <button data-action="number" data-value="8" class="key">8</button>
+          <button data-action="number" data-value="9" class="key">9</button>
+          <button data-action="operator" data-value="*" class="key key-op">x</button>
+
+          <button data-action="number" data-value="4" class="key">4</button>
+          <button data-action="number" data-value="5" class="key">5</button>
+          <button data-action="number" data-value="6" class="key">6</button>
+          <button data-action="operator" data-value="-" class="key key-op">-</button>
+
+          <button data-action="number" data-value="1" class="key">1</button>
+          <button data-action="number" data-value="2" class="key">2</button>
+          <button data-action="number" data-value="3" class="key">3</button>
+          <button data-action="operator" data-value="+" class="key key-op">+</button>
+
+          <button data-action="delete" class="key key-fn">DEL</button>
+          <button data-action="number" data-value="0" class="key">0</button>
+          <button data-action="decimal" class="key">,</button>
+          <button data-action="equals" class="key key-eq">=</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
